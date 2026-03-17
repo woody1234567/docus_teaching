@@ -1,10 +1,23 @@
 import { defineNuxtConfig } from 'nuxt/config'
 
 export default defineNuxtConfig({
-    vite: {
+  extends: ['docus'],
+  css: ['katex/dist/katex.min.css'],
+  vite: {
     optimizeDeps: {
       include: []
     }
   },
-  extends: ['docus']
+  content: {
+    build: {
+      markdown: {
+        remarkPlugins: {
+          'remark-math': {}
+        },
+        rehypePlugins: {
+          'rehype-katex': {}
+        }
+      }
+    }
+  }
 })
